@@ -15,10 +15,13 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "editron | GCC x India Freelancer Platform",
+  title: "Editron | Video Editing & Marketing Platform — India & GCC",
   description:
-    "Showcase landing page for editron, a freelancer platform connecting GCC and Indian talent in content, media, design, and growth services.",
+    "Hire expert video editors, motion designers, and marketing strategists across India and GCC. Editron is the premier creative platform for brands that want to grow fast.",
 };
+
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 export default function RootLayout({
   children,
@@ -27,7 +30,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${dmSans.variable} ${instrumentSerif.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <Navbar />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

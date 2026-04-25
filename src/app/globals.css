@@ -2,21 +2,28 @@
 
 /* ── Design Tokens ─────────────────────────────────────────── */
 :root {
-  /* Background layers — deep navy matching the logo */
-  --background:     #060A1E;
-  --surface:        #0C1332;
-  --surface-strong: #172050;
+  /* Background layers — deep slate/navy for a premium feel */
+  --background:     #02040A;
+  --surface:        #0A0D1A;
+  --surface-strong: #12182B;
 
-  /* Brand — electric royal blue (matches logo hue, lighter for contrast) */
-  --brand:          #3B6EF8;
-  --brand-strong:   #1D42C2;
+  /* Brand — professional electric blue */
+  --brand:          #2563EB;
+  --brand-strong:   #1D4ED8;
 
-  /* Accent — warm gold (premium contrast against navy) */
-  --accent:         #E9B84A;
+  /* Secondary — sky blue */
+  --secondary:      #0EA5E9;
+
+  /* Accent — subtle indigo */
+  --accent:         #6366F1;
+  --accent-soft:    #818CF8;
+
+  /* Highlights — sharp cyan/teal */
+  --highlight:      #06B6D4;
 
   /* Text */
-  --foreground:     #EEF2FF;
-  --muted:          #8896B8;
+  --foreground:     #F8FAFC;
+  --muted:          #94A3B8;
 
   /* Fonts */
   --font-body:            var(--font-dm-sans), "Segoe UI", sans-serif;
@@ -24,16 +31,19 @@
 }
 
 @theme inline {
-  --color-background:    var(--background);
-  --color-foreground:    var(--foreground);
-  --color-surface:       var(--surface);
+  --color-background:     var(--background);
+  --color-foreground:     var(--foreground);
+  --color-surface:        var(--surface);
   --color-surface-strong: var(--surface-strong);
-  --color-brand:         var(--brand);
-  --color-brand-strong:  var(--brand-strong);
-  --color-accent:        var(--accent);
-  --color-muted:         var(--muted);
-  --font-sans:           var(--font-body);
-  --font-display:        var(--font-display-family);
+  --color-brand:          var(--brand);
+  --color-brand-strong:   var(--brand-strong);
+  --color-secondary:      var(--secondary);
+  --color-accent:         var(--accent);
+  --color-accent-soft:    var(--accent-soft);
+  --color-highlight:      var(--highlight);
+  --color-muted:          var(--muted);
+  --font-sans:            var(--font-body);
+  --font-display:         var(--font-display-family);
 }
 
 /* ── Base ──────────────────────────────────────────────────── */
@@ -43,12 +53,14 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body);
-  /* Navy blue radial glow backdrop */
+  /* Multi-color radial glow backdrop (blue/cyan spectrum) */
   background-image:
-    radial-gradient(ellipse at 20% 40%, rgba(59, 110, 248, 0.14), transparent 55%),
-    radial-gradient(ellipse at 80% 70%, rgba(233, 184, 74, 0.07), transparent 50%),
-    radial-gradient(ellipse at 50% 0%,  rgba(59, 110, 248, 0.10), transparent 60%),
-    linear-gradient(180deg, #060A1E 0%, #09102A 100%);
+    radial-gradient(ellipse at 15% 30%, rgba(37, 99, 235, 0.15), transparent 50%),
+    radial-gradient(ellipse at 85% 20%, rgba(14, 165, 233, 0.10), transparent 45%),
+    radial-gradient(ellipse at 50% 60%, rgba(6, 182, 212, 0.06), transparent 50%),
+    radial-gradient(ellipse at 75% 80%, rgba(99, 102, 241, 0.07), transparent 45%),
+    radial-gradient(ellipse at 30% 90%, rgba(37, 99, 235, 0.08), transparent 50%),
+    linear-gradient(180deg, #02040A 0%, #050A1A 100%);
   background-attachment: fixed;
 }
 
@@ -59,7 +71,7 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.02;
+  opacity: 0.018;
   background-image: radial-gradient(rgba(255, 255, 255, 0.9) 0.5px, transparent 0.5px);
   background-size: 48px 48px;
 }
@@ -82,13 +94,15 @@ body::before {
 @keyframes glowPulse {
   0%, 100% {
     box-shadow:
-      0 0 20px rgba(59, 110, 248, 0.45),
-      0 0 40px rgba(59, 110, 248, 0.20);
+      0 0 20px rgba(37, 99, 235, 0.40),
+      0 0 40px rgba(14, 165, 233, 0.15),
+      0 0 60px rgba(6, 182, 212, 0.10);
   }
   50% {
     box-shadow:
-      0 0 36px rgba(59, 110, 248, 0.65),
-      0 0 64px rgba(59, 110, 248, 0.30);
+      0 0 32px rgba(37, 99, 235, 0.60),
+      0 0 56px rgba(14, 165, 233, 0.25),
+      0 0 80px rgba(6, 182, 212, 0.18);
   }
 }
 
@@ -102,16 +116,34 @@ body::before {
   to   { transform: translateX(-50%); }
 }
 
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(37, 99, 235, 0.25); }
+  33%      { border-color: rgba(14, 165, 233, 0.30); }
+  66%      { border-color: rgba(99, 102, 241, 0.25); }
+}
+
+@keyframes ambientShift {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%      { opacity: 0.7; transform: scale(1.08); }
+}
+
 /* ── Utility Classes ───────────────────────────────────────── */
 
-/* Blue → Gold gradient text */
+/* Professional gradient text (blue → sky → indigo) */
 .gradient-text {
-  background: linear-gradient(100deg, #6490FA, #93C5FD 45%, #E9B84A);
-  background-size: 200% auto;
+  background: linear-gradient(
+    105deg,
+    #93C5FD 0%,
+    #2563EB 20%,
+    #0EA5E9 50%,
+    #6366F1 80%,
+    #38BDF8 100%
+  );
+  background-size: 250% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: shimmer 5s linear infinite;
+  animation: shimmer 6s linear infinite;
 }
 
 /* Hero entrance animations */
@@ -141,14 +173,18 @@ body::before {
   animation: glowPulse 3s ease-in-out infinite;
 }
 
-/* Card hover lift */
+/* Card hover lift with color-shifting border */
 .card-lift {
   transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+  animation: borderGlow 6s ease-in-out infinite;
 }
 .card-lift:hover {
   transform: translateY(-4px);
-  border-color: color-mix(in oklab, var(--brand) 30%, var(--surface));
-  box-shadow: 0 20px 48px rgba(10, 20, 70, 0.35);
+  border-color: rgba(6, 182, 212, 0.45);
+  box-shadow:
+    0 20px 48px rgba(124, 58, 237, 0.18),
+    0 8px 24px rgba(6, 182, 212, 0.12),
+    0 0 0 1px rgba(124, 58, 237, 0.10);
 }
 
 /* Button transitions */
@@ -160,7 +196,9 @@ body::before {
     box-shadow 220ms ease;
 }
 .btn-tone:hover {
-  box-shadow: 0 10px 28px rgba(10, 20, 70, 0.32);
+  box-shadow:
+    0 10px 28px rgba(124, 58, 237, 0.30),
+    0 4px 12px rgba(6, 182, 212, 0.15);
 }
 
 /* Marquee ticker */
@@ -170,6 +208,12 @@ body::before {
   gap: 0.75rem;
   padding-inline: 0.75rem;
   animation: marquee 30s linear infinite;
+}
+
+/* Section divider glow line */
+.section-glow-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.4), rgba(6, 182, 212, 0.4), rgba(236, 72, 153, 0.3), transparent);
 }
 
 /* ── Intro Page Loader ─────────────────────────────────────── */
@@ -204,7 +248,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: #060A1E;
+  background: #050510;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -215,7 +259,7 @@ body::before {
   animation: loaderSweepUp 0.7s cubic-bezier(0.76, 0, 0.24, 1) forwards;
 }
 
-/* Pulsing rings — navy-blue + gold tone */
+/* Pulsing rings — violet + cyan + pink spectrum */
 .loader-ring {
   position: absolute;
   top: 50%;
@@ -229,21 +273,21 @@ body::before {
 .loader-ring-1 {
   width: 200px;
   height: 200px;
-  border-color: rgba(59, 110, 248, 0.6);
+  border-color: rgba(37, 99, 235, 0.6);
   animation: loaderRingPulse 1.6s ease-in-out infinite;
 }
 
 .loader-ring-2 {
   width: 290px;
   height: 290px;
-  border-color: rgba(233, 184, 74, 0.35);
+  border-color: rgba(14, 165, 233, 0.40);
   animation: loaderRingPulse 1.6s ease-in-out infinite 0.35s;
 }
 
 .loader-ring-3 {
   width: 380px;
   height: 380px;
-  border-color: rgba(59, 110, 248, 0.15);
+  border-color: rgba(6, 182, 212, 0.20);
   animation: loaderRingPulse 1.6s ease-in-out infinite 0.7s;
 }
 
@@ -258,13 +302,13 @@ body::before {
 /* Brand text */
 .loader-brand {
   position: absolute;
-  top: calc(50% + 84px);
+  top: calc(50% + 110px);
   left: 50%;
   font-family: var(--font-display-family);
   font-size: 1.5rem;
   font-weight: 600;
   letter-spacing: 0.22em;
-  color: #EEF2FF;
+  color: #F8FAFC;
   animation: loaderBrandIn 0.6s ease 0.85s both;
 }
 
@@ -283,7 +327,7 @@ body::before {
 
 .loader-bar {
   height: 100%;
-  background: linear-gradient(90deg, #3B6EF8, #E9B84A);
+  background: linear-gradient(90deg, #2563EB, #0EA5E9, #06B6D4);
   border-radius: 99px;
   animation: loaderBarFill 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
@@ -308,6 +352,7 @@ body::before {
   .card-lift,
   .btn-tone {
     transition: none;
+    animation: none;
   }
   .card-lift:hover {
     transform: none;
