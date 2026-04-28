@@ -10,7 +10,6 @@ const navLinks = [
   { label: "Services", href: "/services" },
   { label: "How It Works", href: "/how-it-works" },
   { label: "Portfolio", href: "/portfolio" },
-  { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -39,11 +38,10 @@ export default function Navbar() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className={`transition duration-300 ${
-                  pathname === link.href
-                    ? "text-foreground"
-                    : "text-muted hover:text-foreground"
-                }`}
+                className={`transition duration-300 ${pathname === link.href
+                  ? "text-foreground"
+                  : "text-muted hover:text-foreground"
+                  }`}
               >
                 {link.label}
               </Link>
@@ -77,11 +75,10 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`block rounded-lg px-4 py-2.5 text-sm font-medium transition ${
-                  pathname === link.href
-                    ? "bg-surface text-foreground"
-                    : "text-muted hover:bg-surface hover:text-foreground"
-                }`}
+                className={`block rounded-lg px-4 py-2.5 text-sm font-medium transition ${pathname === link.href
+                  ? "bg-surface text-foreground"
+                  : "text-muted hover:bg-surface hover:text-foreground"
+                  }`}
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.label}

@@ -75,9 +75,9 @@ export const howItWorksSteps = [
 
 export const stats = [
   { value: "500+", label: "Projects Delivered" },
-  { value: "150+", label: "Happy Clients" },
   { value: "8+", label: "Years of Excellence" },
-  { value: "2", label: "Countries (India & GCC)" },
+  { value: "150+", label: "Happy Clients" },
+  { value: "2", label: "Countries" },
 ];
 
 export const pricingPlans = [
