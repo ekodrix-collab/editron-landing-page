@@ -79,12 +79,6 @@ export default function ServicesPage() {
                       </span>
                     ))}
                   </div>
-
-                  {/* Learn More Link */}
-                  <div className="flex items-center gap-2 text-brand font-semibold text-sm group-hover:gap-3 transition-all duration-300">
-                    <span>Learn more about this service</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </div>
                 </div>
 
                 {/* Decorative glow */}
