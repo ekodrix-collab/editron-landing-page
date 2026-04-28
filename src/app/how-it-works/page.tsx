@@ -40,12 +40,12 @@ export default function HowItWorksPage() {
       </section>
 
       <section className="text-center">
-         <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 rounded-full border-2 border-secondary/40 px-8 py-3.5 text-sm font-semibold text-foreground hover:bg-brand/10 hover:border-secondary/60 transition duration-300 btn-tone"
-          >
-            Ready to Start? Contact Us
-          </Link>
+        <Link
+          href="/contact"
+          className="inline-flex items-center gap-2 rounded-full border-2 border-secondary/40 px-8 py-3.5 text-sm font-semibold text-foreground hover:bg-brand/10 hover:border-secondary/60 transition duration-300 btn-tone"
+        >
+          Ready to Start? Contact Us
+        </Link>
       </section>
     </main>
   );

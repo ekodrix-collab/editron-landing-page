@@ -61,6 +61,10 @@ export default function Footer() {
 
         <div className="border-t border-brand/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted">
           <p>© 2026 Editron. All rights reserved.</p>
+          <div>
+            Crafted by
+            <Link href="https://www.ekodrix.com" className="font-bold text-brand hover:text-foreground transition ml-1">Ekodrix</Link>
+          </div>
           <div className="flex gap-6">
             <Link href="#" className="hover:text-foreground transition">Privacy</Link>
             <Link href="#" className="hover:text-foreground transition">Terms</Link>
